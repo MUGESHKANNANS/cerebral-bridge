@@ -1,0 +1,2 @@
+﻿src/components/Features.tsx(1,45): error TS6133: 'ArrowRight' is declared but its value is never read.
+src/components/Features.tsx(1,57): error TS6133: 'Stars' is declared but its value is never read.

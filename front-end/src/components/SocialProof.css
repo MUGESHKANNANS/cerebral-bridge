@@ -1,0 +1,197 @@
+.testimonials-section {
+    padding: 8rem 2rem;
+    text-align: center;
+    background-color: var(--bg-primary);
+    /* Seamlessly fits into the #DCDCDC background */
+}
+
+.testimonials-header h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #1A1A1D;
+    margin-bottom: 1rem;
+    letter-spacing: -0.04em;
+}
+
+.testimonials-header p {
+    color: #555555;
+    font-size: 1.125rem;
+    margin-bottom: 4rem;
+}
+
+.testimonials-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    height: 800px;
+    /* Fixed height for the viewport window */
+    overflow: hidden;
+    /* Top and bottom fade masks for the scroll effect */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.testimonials-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    max-width: 320px;
+    overflow: hidden;
+}
+
+/* Stagger column alignments naturally */
+.testimonials-column:nth-child(1) .testimonial-track {
+    animation-duration: 40s;
+}
+
+.testimonials-column:nth-child(2) {
+    margin-top: -100px;
+}
+
+.testimonials-column:nth-child(2) .testimonial-track {
+    animation-duration: 45s;
+    /* Slightly different speed */
+}
+
+.testimonials-column:nth-child(3) {
+    margin-top: 50px;
+}
+
+.testimonials-column:nth-child(3) .testimonial-track {
+    animation-duration: 38s;
+}
+
+.testimonial-track {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    animation: scrollVertical 40s linear infinite;
+    padding-bottom: 2rem;
+}
+
+/* Replaced hover completely with React state click-and-leave logic */
+
+/* Scroll by exactly 50% since we duplicate our children identically */
+@keyframes scrollVertical {
+    0% {
+        transform: translateY(0%);
+    }
+
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+.testimonial-card-v {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    text-align: left;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Premium top gradient border on hover */
+.testimonial-card-v::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #118BA8 0%, #00D2A0 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.testimonial-card-v:hover::before {
+    opacity: 1;
+}
+
+.testimonial-card-v:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(17, 139, 168, 0.1);
+    /* Subtle Primary Blue shadow on hover */
+    border-color: rgba(17, 139, 168, 0.2);
+}
+
+.testimonial-quote-icon {
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.testimonial-card-v p {
+    color: #4A4A4A;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #EAEAEA;
+    flex-shrink: 0;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.testimonial-info h4 {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #1A1A1D;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.testimonial-info span {
+    font-size: 0.75rem;
+    color: #118BA8;
+    /* Primary Blue Accent for role */
+    font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+    .testimonials-column:nth-child(3) {
+        display: none;
+        /* Hide 3rd column on tablet */
+    }
+}
+
+@media (max-width: 768px) {
+    .testimonials-column:nth-child(2) {
+        display: none;
+        /* Hide 2nd column on mobile */
+    }
+
+    .testimonials-column {
+        max-width: 100%;
+        margin-top: 0 !important;
+    }
+
+    .testimonials-grid {
+        height: 600px;
+    }
+}
